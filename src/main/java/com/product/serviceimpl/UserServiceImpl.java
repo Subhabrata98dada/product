@@ -43,7 +43,7 @@ public class UserServiceImpl implements UserService{
 	@Override
 	public String initiateUserVarificationService(AddUserDto dto) {
 		
-		System.out.println(Thread.currentThread());
+//		System.out.println(Thread.currentThread());
 		Integer otp=random.nextInt(100000,999999);
 		String otpMessage=emailMessageBuilder.otpMessageBuilder(dto.getName(), otp);
 //		mailService.sentEmail(dto.getEmail(), otpMessage);

@@ -17,7 +17,7 @@ public class EmailEventListener {
 	@EventListener
 	@Async
 	public void handleSimpleEmailEvent(SimpleMessageEvent event) {
-		System.out.println(Thread.currentThread());
+//		System.out.println(Thread.currentThread());
 		emailService.sentEmail(event.getRecieverEmail(),event.getMessage()
 				, event.getSubject());
 	}

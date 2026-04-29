@@ -33,7 +33,7 @@ public class JWTFilter extends OncePerRequestFilter {
 		if (authHeader != null && authHeader.startsWith("Bearer ")) {
 			jwt = authHeader.substring(7);
 		}
-		System.out.println(jwt);
+//		System.out.println(jwt);
 		if(jwt==null) {
 			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 			response.setContentType("application/json");
@@ -60,7 +60,11 @@ public class JWTFilter extends OncePerRequestFilter {
 	@Override
 	protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
 	    String path = request.getRequestURI();
-	    return path.startsWith("/api/v3/auth/login"); 
+	    return path.startsWith("/api/v3/auth/login")|| 
+	    		path.startsWith("/api/v2/user/registration") ||
+	    		path.startsWith("/api/v2/user/verification") ||
+	    		path.startsWith("/swagger-ui")||
+	    		path.startsWith("/v3/api-docs"); 
 	}
 
 }
