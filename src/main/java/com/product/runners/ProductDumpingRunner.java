@@ -18,7 +18,7 @@ import com.product.repository.ProductRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class ProductDumpingRunner implements CommandLineRunner{
 

@@ -132,4 +132,29 @@ public class ProductController {
 				.build();
 		return ResponseEntity.ok(apiResponse);
 	}
+	
+	@GetMapping("/search")
+    public String searchProducts(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String brand,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) Double minPrice,
+            @RequestParam(required = false) Double maxPrice,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String sortDir
+    ) {
+
+        // 🔥 Temporary response (until service is ready)
+        return "Search API working | keyword=" + keyword +
+                ", brand=" + brand +
+                ", category=" + category +
+                ", minPrice=" + minPrice +
+                ", maxPrice=" + maxPrice +
+                ", page=" + page +
+                ", size=" + size +
+                ", sortBy=" + sortBy +
+                ", sortDir=" + sortDir;
+    }
 }
